@@ -7,6 +7,7 @@ import { motion } from "motion/react";
 import { EASE_OUT, Stagger, itemVariants } from "@/components/motion/motion";
 import { SectionHeading } from "@/components/home/section-heading";
 import { FlagChip } from "@/components/site/header";
+import { DestinationPhotoTransition } from "@/components/motion/photo-transition";
 import { ArrowRightIcon } from "@/components/icons";
 import { destinations, type VisaKind } from "@/lib/site";
 import { cn } from "@/lib/utils";
@@ -120,18 +121,20 @@ export function DestinationsSection({
                   className="group flex h-full flex-col overflow-hidden rounded-[18px] border border-border bg-surface text-foreground no-underline transition-[transform,box-shadow] duration-200 hover:text-foreground motion-safe:hover:-translate-y-1 hover:shadow-card md:rounded-xl"
                 >
                   {d.image ? (
-                    <div className="relative h-[140px] overflow-hidden bg-deep md:aspect-[16/10] md:h-auto">
-                      {/* Decorative: the card's text already names the destination */}
-                      <Image
-                        src={d.image.src}
-                        alt=""
-                        fill
-                        sizes="(min-width: 1280px) 300px, (min-width: 768px) 25vw, 240px"
-                        placeholder="blur"
-                        className="object-cover transition-transform duration-700 ease-out motion-safe:group-hover:scale-105"
-                        style={{ objectPosition: d.image.position }}
-                      />
-                    </div>
+                    <DestinationPhotoTransition slug={d.slug} named={!(kind === "tourist" && d.visas.includes("student"))}>
+                      <div className="relative h-[140px] overflow-hidden bg-deep md:aspect-[16/10] md:h-auto">
+                        {/* Decorative: the card's text already names the destination */}
+                        <Image
+                          src={d.image.src}
+                          alt=""
+                          fill
+                          sizes="(min-width: 1280px) 300px, (min-width: 768px) 25vw, 240px"
+                          placeholder="blur"
+                          className="object-cover transition-transform duration-700 ease-out motion-safe:group-hover:scale-105"
+                          style={{ objectPosition: d.image.position }}
+                        />
+                      </div>
+                    </DestinationPhotoTransition>
                   ) : (
                     <div
                       role="img"

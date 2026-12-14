@@ -2,6 +2,7 @@ import Image, { type StaticImageData } from "next/image";
 import Link from "next/link";
 import { KenBurns, Stagger, StaggerItem } from "@/components/motion/motion";
 import { WordReveal } from "@/components/motion/effects";
+import { DestinationPhotoTransition } from "@/components/motion/photo-transition";
 
 /** Photo header used by About-style pages: breadcrumb, eyebrow, title, lead and optional actions. */
 export function PageHero({
@@ -15,8 +16,11 @@ export function PageHero({
   title,
   lead,
   children,
+  transitionSlug,
 }: {
   id: string;
+  /** Destination pages: the destination's slug, so its card photo morphs into this header photo */
+  transitionSlug?: string;
   /** Without a photo the header shows a branded background (with `mark`, e.g. a country code) */
   image?: StaticImageData;
   mark?: string;
@@ -32,7 +36,14 @@ export function PageHero({
 }) {
   return (
     <section aria-labelledby={id} className="relative flex min-h-[400px] items-end overflow-hidden bg-deep md:min-h-[460px]">
-      {image ? (
+      {image && transitionSlug ? (
+        // Destination pages: the card photo the visitor clicked grows into this header photo
+        <DestinationPhotoTransition slug={transitionSlug}>
+          <div className="absolute inset-0">
+            <Image src={image} alt={imageAlt} fill preload sizes="100vw" placeholder="blur" className="object-cover" style={{ objectPosition: imagePosition }} />
+          </div>
+        </DestinationPhotoTransition>
+      ) : image ? (
         <KenBurns>
           <Image src={image} alt={imageAlt} fill preload sizes="100vw" placeholder="blur" className="object-cover" style={{ objectPosition: imagePosition }} />
         </KenBurns>

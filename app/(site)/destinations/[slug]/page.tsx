@@ -66,6 +66,7 @@ export default async function DestinationPage({ params }: Props) {
         id="dest-h"
         image={d.image?.src}
         imagePosition={d.image?.position}
+        transitionSlug={d.slug}
         mark={d.code}
         crumbs={[{ label: "Destinations", href: "/destinations" }, { label: d.name }]}
         eyebrow={<><FlagChip code={d.code} />{d.long}</>}
@@ -176,6 +177,8 @@ export default async function DestinationPage({ params }: Props) {
                   href={`/destinations/${o.slug}`}
                   className="group flex h-full flex-col overflow-hidden rounded-lg border border-border bg-surface text-heading no-underline transition-[transform,box-shadow] duration-200 hover:text-heading hover:shadow-card motion-safe:hover:-translate-y-1"
                 >
+                  {/* Not named for the photo morph: these share names with the cards on the page you came
+                      from, so every photo would fly to its card here at once (components/motion/photo-transition.tsx) */}
                   <div className="relative aspect-[4/3] overflow-hidden bg-deep">
                     {o.image ? (
                       <Image

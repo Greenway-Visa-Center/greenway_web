@@ -1,13 +1,20 @@
-"use client";
+import { ViewTransition } from "react";
 
-import { motion } from "motion/react";
-import { EASE_OUT } from "@/components/motion/motion";
-
-/** Re-mounts on every navigation: a soft fade-in between pages. */
+/*
+ * Re-mounts on every navigation: a soft crossfade between pages, done by the browser's View Transitions API
+ * (React <ViewTransition>), together with the destination photo morph (components/motion/photo-transition.tsx).
+ *
+ * This used to be a Motion fade-in starting at opacity 0. That clashes with view transitions: the browser
+ * snapshots the new page immediately, so it captured a blank page under the morph. Doing the fade here too
+ * keeps both in one animation.
+ *
+ * enter/exit only (default="none"): no fade on in-page updates such as form submissions.
+ * Browsers without View Transitions change page without a fade; reduced motion is handled in globals.css.
+ */
 export default function SiteTemplate({ children }: { children: React.ReactNode }) {
   return (
-    <motion.div initial={{ opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.45, ease: EASE_OUT }}>
+    <ViewTransition enter="page-fade" exit="page-fade" default="none">
       {children}
-    </motion.div>
+    </ViewTransition>
   );
 }

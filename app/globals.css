@@ -221,3 +221,40 @@
     }
   }
 }
+
+/*
+ * Page transitions (React <ViewTransition>, the browser's View Transitions API):
+ *   .morph      a destination card photo growing into the destination page's header photo
+ *   .page-fade  the rest of the page crossfading (app/(site)/template.tsx)
+ */
+::view-transition-group(.morph) {
+  animation-duration: 480ms;
+  animation-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
+}
+::view-transition-image-pair(.morph) {
+  animation: vt-via-blur 480ms both;
+}
+::view-transition-old(.page-fade) {
+  animation: 160ms ease-in both vt-fade reverse;
+}
+::view-transition-new(.page-fade) {
+  animation: 260ms ease-out 120ms both vt-fade;
+}
+/* Clicks during a transition reach the page instead of the transition overlay */
+::view-transition {
+  pointer-events: none;
+}
+@keyframes vt-via-blur {
+  30% { filter: blur(3px); }
+}
+@keyframes vt-fade {
+  from { opacity: 0; }
+}
+@media (prefers-reduced-motion: reduce) {
+  ::view-transition-group(*),
+  ::view-transition-old(*),
+  ::view-transition-new(*) {
+    animation-duration: 0s !important;
+    animation-delay: 0s !important;
+  }
+}

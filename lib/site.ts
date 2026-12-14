@@ -301,6 +301,13 @@ export const touristDestinations = destinations.filter((d) =>
   d.visas.includes("tourist"),
 );
 
+/**
+ * View-transition name shared by a destination's card photo and its page's header photo, so the browser
+ * morphs one into the other on navigation (React <ViewTransition>). A name may appear only once per page,
+ * so a destination listed twice on one page (Japan, South Korea on /destinations) is named only once.
+ */
+export const destinationPhotoName = (slug: string) => `dest-photo-${slug}`;
+
 export const quickPaths = [
   {
     n: "01",
