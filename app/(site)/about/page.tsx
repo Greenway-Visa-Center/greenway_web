@@ -33,6 +33,7 @@ import {
   StaggerItem,
 } from "@/components/motion/motion";
 import { cn } from "@/lib/utils";
+import { FactValue, WordReveal } from "@/components/motion/effects";
 
 export const metadata: Metadata = {
   title: "About us",
@@ -153,7 +154,7 @@ function PageHero() {
               id="about-h"
               className="font-display text-[40px] leading-[1.04] font-bold tracking-[-.02em] text-white md:text-[clamp(44px,5vw,64px)]"
             >
-              Guidance families can trust
+              <WordReveal text="Guidance families can trust" />
             </h1>
           </StaggerItem>
           <StaggerItem
@@ -232,9 +233,11 @@ async function Story() {
               >
                 <Icon size={22} className="text-gold-light" />
                 <strong className="font-display text-[32px] leading-none">
-                  {value
-                    .replace("{years}", String(contact.heritageYears))
-                    .replace("{days}", contact.openDays || "By appointment")}
+                  <FactValue
+                    value={value
+                      .replace("{years}", String(contact.heritageYears))
+                      .replace("{days}", contact.openDays || "By appointment")}
+                  />
                 </strong>
                 <span className="text-sm text-on-deep-soft">
                   {label.replace(

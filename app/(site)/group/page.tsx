@@ -9,6 +9,7 @@ import { Reveal, Stagger, StaggerItem } from "@/components/motion/motion";
 import { chairman, companyCountWord, groupCompanies, groupMilestones, type GroupCompany } from "@/lib/group";
 import { getContact } from "@/lib/settings";
 import { cn } from "@/lib/utils";
+import { FactValue, WordReveal } from "@/components/motion/effects";
 
 export const metadata: Metadata = {
   title: "Greenway Group",
@@ -23,6 +24,7 @@ export default function GroupPage() {
   return (
     <>
       <Hero />
+      <LogoStrip />
       <Overview />
       <Companies />
       <History />
@@ -58,6 +60,38 @@ function Logo({ company, className, sizes }: { company: GroupCompany; className?
  * Faint, tilted pattern of the company logos behind the hero. Decorative only: grey, mostly transparent,
  * and darker on the text side so the headline stays easy to read.
  */
+/**
+ * A slow, endless strip of the group's companies under the hero. Pure CSS (animate-marquee in globals.css):
+ * the row holds 4 identical copies and slides by half its width, so the loop is seamless on any screen.
+ * Pauses on hover and while a link has keyboard focus. Reduced motion: one still, centred row.
+ * Only the first copy is visible to screen readers and the keyboard; the rest are decoration.
+ */
+function LogoStrip() {
+  const COPIES = 4;
+  return (
+    <section aria-label="Companies in Greenway Group" className="overflow-hidden border-b border-border bg-surface py-5 md:py-7">
+      <div className="group/strip [mask-image:linear-gradient(90deg,transparent,#000_7%,#000_93%,transparent)] motion-reduce:[mask-image:none]">
+        <ul className="flex w-max animate-marquee [animation-duration:80s] group-hover/strip:[animation-play-state:paused] group-focus-within/strip:[animation-play-state:paused] motion-reduce:w-full motion-reduce:animate-none motion-reduce:flex-wrap motion-reduce:justify-center motion-reduce:gap-y-3">
+          {Array.from({ length: COPIES }, (_, copy) =>
+            groupCompanies.map((c) => (
+              <li key={`${copy}-${c.slug}`} aria-hidden={copy > 0 || undefined} className={cn("shrink-0 px-3 md:px-5", copy > 0 && "motion-reduce:hidden")}>
+                <a
+                  href={`#${c.slug}`}
+                  tabIndex={copy > 0 ? -1 : undefined}
+                  className="flex items-center gap-3 rounded-[14px] px-2 py-1.5 no-underline transition-colors hover:bg-mint"
+                >
+                  <Logo company={c} sizes="56px" className="size-11 rounded-[12px] md:size-12" />
+                  <span className="text-sm font-semibold whitespace-nowrap text-heading md:text-[15px]">{c.name}</span>
+                </a>
+              </li>
+            )),
+          )}
+        </ul>
+      </div>
+    </section>
+  );
+}
+
 function LogoBackdrop() {
   const logos = groupCompanies.filter((c) => c.logo && !c.logoIsPhoto);
   const cols = 9;
@@ -116,7 +150,7 @@ function Hero() {
                 id="group-h"
                 className="font-display text-[40px] leading-[1.04] font-bold tracking-[-.02em] md:text-[clamp(44px,5vw,64px)]"
               >
-                {companyCountWord[0].toUpperCase() + companyCountWord.slice(1)} companies, one family name
+                <WordReveal text={`${companyCountWord[0].toUpperCase() + companyCountWord.slice(1)} companies, one family name`} />
               </h1>
             </StaggerItem>
             <StaggerItem as="span" className="block text-[17px] leading-relaxed text-[#E3EEE7] md:text-xl">
@@ -177,7 +211,9 @@ async function Overview() {
             {facts.map(({ value, label, Icon }) => (
               <StaggerItem as="li" key={label} className="flex flex-col gap-2 rounded-[18px] border border-white/12 bg-white/6 p-5">
                 <Icon size={22} className="text-gold-light" />
-                <strong className="font-display text-[32px] leading-none">{value}</strong>
+                <strong className="font-display text-[32px] leading-none">
+                  <FactValue value={value} />
+                </strong>
                 <span className="text-sm text-on-deep-soft">{label}</span>
               </StaggerItem>
             ))}

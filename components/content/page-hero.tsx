@@ -1,6 +1,7 @@
 import Image, { type StaticImageData } from "next/image";
 import Link from "next/link";
 import { KenBurns, Stagger, StaggerItem } from "@/components/motion/motion";
+import { WordReveal } from "@/components/motion/effects";
 
 /** Photo header used by About-style pages: breadcrumb, eyebrow, title, lead and optional actions. */
 export function PageHero({
@@ -72,7 +73,7 @@ export function PageHero({
           )}
           <StaggerItem>
             <h1 id={id} className="font-display text-[38px] leading-[1.05] font-bold tracking-[-.02em] text-white md:text-[clamp(44px,5vw,60px)]">
-              {title}
+              <WordReveal text={title} />
             </h1>
           </StaggerItem>
           {lead && (

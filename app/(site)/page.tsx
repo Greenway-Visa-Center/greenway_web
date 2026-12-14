@@ -31,6 +31,8 @@ import { ieltsHeadline, ieltsMenuLabel } from "@/lib/ielts";
 import { getPosts } from "@/lib/blog-store";
 import { PostCard } from "@/components/blog/post-card";
 import { KenBurns, Reveal, Stagger, StaggerItem } from "@/components/motion/motion";
+import { WordReveal } from "@/components/motion/effects";
+import { JourneySteps } from "@/components/motion/journey-steps";
 import { cn } from "@/lib/utils";
 
 const cardLift = "transition-[transform,box-shadow] duration-200 motion-safe:hover:-translate-y-1 hover:shadow-card";
@@ -94,7 +96,7 @@ async function Hero() {
           </StaggerItem>
           <StaggerItem>
             <h1 id="hero-h" className="font-display text-[42px] leading-[1.02] font-bold tracking-[-.02em] text-white md:text-[clamp(42px,5.6vw,76px)]">
-              Your Visa Journey Starts Here
+              <WordReveal text="Your Visa Journey Starts Here" />
             </h1>
           </StaggerItem>
           <StaggerItem>
@@ -213,26 +215,7 @@ function HowItWorks() {
   return (
     <section aria-labelledby="how-h" className="container-page pb-10 md:pb-[88px]">
       <SectionHeading id="how-h" eyebrow="How it works" title="Five clear steps, one team beside you" mobileTitle="How it works" className="mb-5 md:mb-10" />
-      <Stagger as="ol" stagger={0.12} className="grid grid-cols-1 md:grid-cols-3 md:gap-4 desk:grid-cols-5">
-        {steps.map((s, i) => (
-          <StaggerItem as="li" key={s.title} className="flex gap-3.5 md:flex-col md:gap-3 md:pt-1">
-            <div className="flex flex-col items-center md:flex-row md:gap-2.5">
-              <span className="inline-flex size-10 shrink-0 items-center justify-center rounded-full bg-deep font-display font-bold text-gold-light md:size-11">{i + 1}</span>
-              <span
-                aria-hidden="true"
-                className={cn(
-                  "min-h-6 w-0.5 flex-1 bg-[repeating-linear-gradient(180deg,#C8962E_0_6px,transparent_6px_12px)] md:h-0.5 md:min-h-0 md:w-auto md:bg-[repeating-linear-gradient(90deg,#C8962E_0_6px,transparent_6px_12px)]",
-                  i === steps.length - 1 && "md:invisible",
-                )}
-              />
-            </div>
-            <div className="pt-1.5 pb-[22px] md:p-0">
-              <h3 className="mb-1 font-display text-lg font-semibold text-heading md:mb-3 md:text-[19px]">{s.title}</h3>
-              <p className="text-[15px] leading-normal text-muted">{s.desc}</p>
-            </div>
-          </StaggerItem>
-        ))}
-      </Stagger>
+      <JourneySteps steps={steps} />
     </section>
   );
 }

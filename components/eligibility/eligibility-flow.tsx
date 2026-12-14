@@ -11,6 +11,7 @@ import { inputClass } from "@/components/ui/field";
 import { Honeypot } from "@/components/ui/honeypot";
 import { TurnstileField, type TurnstileHandle } from "@/components/ui/turnstile-field";
 import { formMessage } from "@/lib/form-messages";
+import { SuccessCheck } from "@/components/motion/effects";
 import { ArrowRightIcon, CheckIcon, ChevronLeftIcon, ClockIcon, CloseIcon, CompassIcon, PhoneIcon, ShieldCheckIcon, SpinnerIcon, WhatsAppIcon } from "@/components/icons";
 import { resolveForm, resultFor, type Answers, type FormConfig, type ShownResult } from "@/lib/eligibility-form";
 import { useContact } from "@/components/site/site-data";
@@ -352,9 +353,13 @@ export function EligibilityFlow({ form, version, preview = false, initialAnswers
 
             {isResult && result && (
               <div className="flex flex-col items-start gap-5">
-                <span className={cn("inline-flex size-16 items-center justify-center rounded-[20px]", result.tone === "positive" ? "bg-mint text-primary" : "bg-cream text-gold-text")}>
-                  {result.tone === "positive" ? <CheckIcon size={32} /> : <CompassIcon size={32} />}
-                </span>
+                {result.tone === "positive" ? (
+                  <SuccessCheck />
+                ) : (
+                  <span className="inline-flex size-16 items-center justify-center rounded-[20px] bg-cream text-gold-text">
+                    <CompassIcon size={32} />
+                  </span>
+                )}
                 <h2 id="elig-q" ref={headingRef} tabIndex={-1} className="font-display text-[28px] leading-[1.1] font-bold text-heading outline-none sm:text-[34px]">
                   {result.tone === "positive" ? "Good news: you may be eligible for" : "Here’s what we suggest"}
                 </h2>
