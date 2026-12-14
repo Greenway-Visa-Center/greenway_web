@@ -1,6 +1,6 @@
 "use client";
 
-import { MotionConfig, motion, useScroll, useSpring, type Variants } from "motion/react";
+import { MotionConfig, motion, type Variants } from "motion/react";
 import { cn } from "@/lib/utils";
 
 /*
@@ -125,15 +125,4 @@ export function KenBurns({ children, className }: { children: React.ReactNode; c
   );
 }
 
-/** Thin gold bar under the header showing how far through an article the reader is. */
-export function ReadingProgress() {
-  const { scrollYProgress } = useScroll();
-  const scaleX = useSpring(scrollYProgress, { stiffness: 140, damping: 30, restDelta: 0.001 });
-  return (
-    <motion.div
-      aria-hidden="true"
-      style={{ scaleX }}
-      className="fixed inset-x-0 top-0 z-50 h-1 origin-left bg-[linear-gradient(90deg,#C8962E,#F2C76B)]"
-    />
-  );
-}
+// The reading-progress line is now part of the header (components/site/header.tsx), on every page.

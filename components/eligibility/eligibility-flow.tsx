@@ -12,7 +12,8 @@ import { Honeypot } from "@/components/ui/honeypot";
 import { TurnstileField, type TurnstileHandle } from "@/components/ui/turnstile-field";
 import { formMessage } from "@/lib/form-messages";
 import { SuccessCheck } from "@/components/motion/effects";
-import { ArrowRightIcon, CheckIcon, ChevronLeftIcon, ClockIcon, CloseIcon, CompassIcon, PhoneIcon, ShieldCheckIcon, SpinnerIcon, WhatsAppIcon } from "@/components/icons";
+import { ApprovalStamp } from "@/components/motion/premium";
+import { ArrowRightIcon, CheckIcon, ChevronLeftIcon, ClockIcon, CloseIcon, CompassIcon, PhoneIcon, PLANE_PATH, ShieldCheckIcon, SpinnerIcon, WhatsAppIcon } from "@/components/icons";
 import { resolveForm, resultFor, type Answers, type FormConfig, type ShownResult } from "@/lib/eligibility-form";
 import { useContact } from "@/components/site/site-data";
 import { isLkPhone } from "@/lib/phone";
@@ -204,13 +205,27 @@ export function EligibilityFlow({ form, version, preview = false, initialAnswers
               <span className="font-semibold text-primary">{isResult ? "Complete" : STEP_LABELS[step]}</span>
               <span className="text-muted" aria-live="polite">{isResult ? "All steps done" : `Step ${step + 1} of ${TOTAL}`}</span>
             </div>
-            <div role="progressbar" aria-label="Progress" aria-valuemin={0} aria-valuemax={100} aria-valuenow={Math.round(progress)} className="h-2 overflow-hidden rounded-full bg-border">
-              <motion.div
-                className="h-full rounded-full bg-primary"
+            <div className="relative">
+              <div role="progressbar" aria-label="Progress" aria-valuemin={0} aria-valuemax={100} aria-valuenow={Math.round(progress)} className="h-2 overflow-hidden rounded-full bg-border">
+                <motion.div
+                  className="h-full rounded-full bg-primary"
+                  initial={false}
+                  animate={{ width: `${Math.max(progress, 4)}%` }}
+                  transition={{ type: "spring", stiffness: 120, damping: 20 }}
+                />
+              </div>
+              {/* A small plane rides the front of the bar; on the result it reaches the end and levels out */}
+              <motion.span
+                aria-hidden="true"
+                className="absolute top-1/2 -ml-2.5 flex size-5 -translate-y-1/2 items-center justify-center rounded-full bg-surface text-primary shadow-[0_2px_6px_rgb(11_59_44/0.25)]"
                 initial={false}
-                animate={{ width: `${Math.max(progress, 4)}%` }}
+                animate={{ left: `${Math.max(progress, 4)}%`, rotate: isResult ? 0 : -8 }}
                 transition={{ type: "spring", stiffness: 120, damping: 20 }}
-              />
+              >
+                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" style={{ transform: "rotate(45deg)" }}>
+                  <path d={PLANE_PATH} />
+                </svg>
+              </motion.span>
             </div>
           </div>
 
@@ -354,7 +369,10 @@ export function EligibilityFlow({ form, version, preview = false, initialAnswers
             {isResult && result && (
               <div className="flex flex-col items-start gap-5">
                 {result.tone === "positive" ? (
-                  <SuccessCheck />
+                  <div className="flex items-center gap-5">
+                    <SuccessCheck />
+                    <ApprovalStamp label="Pre-checked" sub="Greenway Visa Center" />
+                  </div>
                 ) : (
                   <span className="inline-flex size-16 items-center justify-center rounded-[20px] bg-cream text-gold-text">
                     <CompassIcon size={32} />

@@ -34,6 +34,7 @@ import {
 } from "@/components/motion/motion";
 import { cn } from "@/lib/utils";
 import { FactValue, WordReveal } from "@/components/motion/effects";
+import { Aurora, CurtainReveal } from "@/components/motion/premium";
 
 export const metadata: Metadata = {
   title: "About us",
@@ -524,7 +525,7 @@ async function Visit() {
             </a>
           </div>
         </div>
-        <div className="relative min-h-[240px] overflow-hidden rounded-xl md:min-h-[300px]">
+        <CurtainReveal className="min-h-[240px] rounded-xl md:min-h-[300px]">
           <Image
             src={officeImage}
             alt="Inside the Greenway Visa Center office"
@@ -535,7 +536,7 @@ async function Visit() {
           <span className="absolute bottom-3 left-3 rounded-full bg-white/90 px-3 py-1.5 text-xs font-semibold text-deep">
             Our Kurunegala office
           </span>
-        </div>
+        </CurtainReveal>
       </Reveal>
     </section>
   );
@@ -552,6 +553,7 @@ function CtaBand() {
         scale={0.96}
         className="relative overflow-hidden rounded-3xl bg-deep px-6 py-10 text-white md:px-12 md:py-14"
       >
+        <Aurora />
         <div
           aria-hidden="true"
           className="absolute -top-24 -right-24 size-72 rounded-full border border-white/10"

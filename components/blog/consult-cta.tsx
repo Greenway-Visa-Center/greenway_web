@@ -3,12 +3,14 @@ import { buttonVariants } from "@/components/ui/button";
 import { WhatsAppIcon } from "@/components/icons";
 import { getContact } from "@/lib/settings";
 import { cn } from "@/lib/utils";
+import { Aurora } from "@/components/motion/premium";
 
 /** Deep-green call-to-action band used at the bottom of blog pages. */
 export async function ConsultCta() {
   const contact = await getContact();
   return (
     <section aria-labelledby="blog-cta-h" className="relative overflow-hidden rounded-3xl bg-deep px-6 py-10 text-white md:px-12 md:py-12">
+      <Aurora />
       <div aria-hidden="true" className="absolute -top-24 -right-24 size-72 rounded-full border border-white/10" />
       <div className="relative flex flex-col gap-6 md:flex-row md:items-center md:justify-between">
         <div className="max-w-140">

@@ -33,6 +33,7 @@ import { PostCard } from "@/components/blog/post-card";
 import { KenBurns, Reveal, Stagger, StaggerItem } from "@/components/motion/motion";
 import { WordReveal } from "@/components/motion/effects";
 import { JourneySteps } from "@/components/motion/journey-steps";
+import { CurtainReveal, SecurityPattern } from "@/components/motion/premium";
 import { cn } from "@/lib/utils";
 
 const cardLift = "transition-[transform,box-shadow] duration-200 motion-safe:hover:-translate-y-1 hover:shadow-card";
@@ -84,6 +85,8 @@ async function Hero() {
         aria-hidden="true"
         className="absolute inset-0 bg-[linear-gradient(180deg,rgb(8_40_30/0.35)_0%,rgb(8_40_30/0.75)_45%,rgb(8_40_30/0.95)_100%)] md:bg-[linear-gradient(90deg,rgb(8_40_30/0.94)_0%,rgb(8_40_30/0.78)_42%,rgb(8_40_30/0.25)_100%)]"
       />
+      {/* Passport-style security print over the dark side only, fading out before the photo */}
+      <SecurityPattern className="text-gold-light/[.09] [mask-image:linear-gradient(180deg,transparent_25%,#000_70%)] md:[mask-image:linear-gradient(90deg,#000_0%,#000_35%,transparent_70%)]" />
       <FlightPath className="pointer-events-none absolute top-6 left-0 h-auto w-full opacity-95 md:top-[12%] md:right-[4%] md:left-auto md:w-[44%] md:max-w-[620px]" />
 
       <div className="container-page relative pt-7 pb-20 md:pt-24 md:pb-[120px]">
@@ -225,8 +228,9 @@ async function WhyUs() {
   return (
     <section aria-labelledby="why-h" className="container-page pb-10 md:pb-[88px]">
       <div className="grid grid-cols-1 items-center gap-12 md:grid-cols-2">
-        <Reveal x={-32} y={0} className="hidden md:block">
-          <div className="relative aspect-[5/4] overflow-hidden rounded-3xl shadow-card">
+        {/* drop-shadow (not box-shadow): it follows the curtain as the photo is revealed */}
+        <div className="hidden [filter:drop-shadow(0_24px_40px_rgb(11_59_44/0.22))] md:block">
+          <CurtainReveal className="relative aspect-[5/4] rounded-3xl">
             <Image
               src={staffPhoto}
               alt="Greenway Visa Center staff greeting visitors with “Ayubowan” at the Kurunegala office, with consultants at work behind them"
@@ -235,8 +239,8 @@ async function WhyUs() {
               placeholder="blur"
               className="object-cover"
             />
-          </div>
-        </Reveal>
+          </CurtainReveal>
+        </div>
         <div>
           <SectionHeading id="why-h" eyebrow="Why Greenway" title="Guidance families can trust" mobileTitle="Why Greenway" className="mb-4 md:mb-7" />
           <Stagger as="ul" className="flex flex-col gap-3.5 md:gap-[18px]">

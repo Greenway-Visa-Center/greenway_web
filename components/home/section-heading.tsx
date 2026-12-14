@@ -1,5 +1,6 @@
 import { Reveal } from "@/components/motion/motion";
 import { cn } from "@/lib/utils";
+import { EyebrowLine } from "@/components/motion/premium";
 
 /** Eyebrow + H2. `mobileTitle` swaps in the shorter mobile heading from the design. */
 export function SectionHeading({
@@ -18,7 +19,10 @@ export function SectionHeading({
   return (
     <Reveal className={className} y={16}>
       {eyebrow && (
-        <p className="mb-2 hidden text-[13px] font-semibold tracking-[.08em] text-primary uppercase md:block">{eyebrow}</p>
+        <p className="mb-2 hidden text-[13px] font-semibold tracking-[.08em] text-primary uppercase md:block">
+          <EyebrowLine />
+          {eyebrow}
+        </p>
       )}
       <h2 id={id} className={cn("font-display text-[30px] leading-[1.1] font-bold tracking-[-.01em] text-heading md:text-[40px]")}>
         {mobileTitle ? (

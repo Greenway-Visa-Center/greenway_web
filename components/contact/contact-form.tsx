@@ -8,6 +8,7 @@ import { Honeypot } from "@/components/ui/honeypot";
 import { TurnstileField, type TurnstileHandle } from "@/components/ui/turnstile-field";
 import { AlertCircleIcon, AlertTriangleIcon, SpinnerIcon } from "@/components/icons";
 import { SuccessCheck } from "@/components/motion/effects";
+import { ApprovalStamp } from "@/components/motion/premium";
 import { formMessage } from "@/lib/form-messages";
 import { formatDay, type PublicBatch } from "@/lib/ielts";
 
@@ -49,7 +50,10 @@ function EnquiryForm({ defaultService, ieltsBatches, onReset }: { defaultService
   if (state.status === "success") {
     return (
       <div role="status" className="flex flex-col items-start gap-3.5 py-6">
-        <SuccessCheck />
+        <div className="flex items-center gap-5">
+          <SuccessCheck />
+          <ApprovalStamp label="Received" sub={state.ref} />
+        </div>
         <h2 id="form-h" className="font-display text-[30px] text-heading">Thank you — your enquiry is in</h2>
         <p className="text-base leading-relaxed text-muted">
           A consultant will contact you by your chosen method within one working day. Reference:{" "}

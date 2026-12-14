@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { NewsletterForm } from "@/components/site/newsletter-form";
 import { BrandMark } from "@/components/site/brand";
+import { SecurityPattern } from "@/components/motion/premium";
 import {
   FacebookIcon,
   InstagramIcon,
@@ -76,8 +77,10 @@ export async function Footer() {
   ];
 
   return (
-    <footer className="bg-deep text-on-deep-muted">
-      <div className="container-page pt-9 pb-[120px] md:pt-16 md:pb-8">
+    <footer className="relative overflow-hidden bg-deep text-on-deep-muted">
+      {/* Passport-style security print, kept very faint behind the small text */}
+      <SecurityPattern className="text-gold-light/[.05]" />
+      <div className="container-page relative pt-9 pb-[120px] md:pt-16 md:pb-8">
         {/* Desktop: contact and newsletter columns get more room than the link lists, so the
             "Part of Greenway Group" badge and the email field don't get squeezed */}
         <div className="grid grid-cols-1 gap-0 md:grid-cols-2 md:gap-10 desk:grid-cols-[1.25fr_0.8fr_1fr_1.25fr]">

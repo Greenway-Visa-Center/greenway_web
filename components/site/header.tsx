@@ -3,7 +3,7 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { AnimatePresence, motion } from "motion/react";
+import { AnimatePresence, motion, useMotionValueEvent, useScroll, useSpring } from "motion/react";
 import { EASE_OUT } from "@/components/motion/motion";
 import { Brand, BrandMark } from "@/components/site/brand";
 import { buttonVariants } from "@/components/ui/button";
@@ -25,6 +25,11 @@ export function Header({ ieltsLabel }: { ieltsLabel?: string } = {}) {
   const hoverTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
   const headerRef = useRef<HTMLElement>(null);
   const megaBtnRefs = useRef<Record<Mega, HTMLButtonElement | null>>({ services: null, destinations: null });
+  // Refined header once the page is scrolled, with a fine reading-progress line (springy, like the old blog bar)
+  const { scrollY, scrollYProgress } = useScroll();
+  const progress = useSpring(scrollYProgress, { stiffness: 140, damping: 30, restDelta: 0.001 });
+  const [scrolled, setScrolled] = useState(false);
+  useMotionValueEvent(scrollY, "change", (y) => setScrolled(y > 24));
 
   const closeMega = useCallback((returnFocus = false) => {
     setMega((current) => {
@@ -70,9 +75,15 @@ export function Header({ ieltsLabel }: { ieltsLabel?: string } = {}) {
     <>
       <header
         ref={headerRef}
-        className="sticky top-0 z-40 border-b border-border bg-background/92 backdrop-blur-md"
+        className={cn(
+          "sticky top-0 z-40 border-b transition-[background-color,box-shadow,border-color] duration-300",
+          scrolled
+            ? "border-transparent bg-background/80 shadow-[0_10px_30px_-20px_rgb(11_59_44/0.45)] backdrop-blur-xl"
+            : "border-border bg-background/92 backdrop-blur-md",
+        )}
       >
-        <div className="container-page flex items-center gap-2.5 py-2.5 md:gap-6 md:py-3.5">
+        {/* Once scrolled: a little tighter (desktop), and a fine gold line along the bottom shows reading progress */}
+        <div className={cn("container-page flex items-center gap-2.5 py-2.5 transition-[padding] duration-300 md:gap-6", scrolled ? "md:py-2" : "md:py-3.5")}>
           <Brand />
           <nav aria-label="Main" className="ml-2 hidden gap-1 xl:ml-4 text-[15px] font-medium desk:flex">
             {mainNav.map((item) =>
@@ -148,6 +159,14 @@ export function Header({ ieltsLabel }: { ieltsLabel?: string } = {}) {
             </motion.div>
           )}
         </AnimatePresence>
+        <motion.div
+          aria-hidden="true"
+          style={{ scaleX: progress }}
+          className={cn(
+            "pointer-events-none absolute inset-x-0 -bottom-px h-[2px] origin-left bg-[linear-gradient(90deg,#C8962E,#F2C76B)] transition-opacity duration-300",
+            scrolled ? "opacity-100" : "opacity-0",
+          )}
+        />
       </header>
 
       <AnimatePresence>

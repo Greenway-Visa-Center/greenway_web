@@ -13,7 +13,7 @@ import { headingId, type Block } from "@/lib/content";
 import { SITE_URL } from "@/lib/site";
 import { getContact } from "@/lib/settings";
 import { BodyBlock } from "@/components/content/body-block";
-import { ReadingProgress, Reveal, Stagger, StaggerItem } from "@/components/motion/motion";
+import { Reveal, Stagger, StaggerItem } from "@/components/motion/motion";
 import { cn } from "@/lib/utils";
 
 
@@ -66,7 +66,6 @@ export default async function ArticlePage({ params }: Props) {
   return (
     <>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd).replace(/</g, "\\u003c") }} />
-      <ReadingProgress />
 
       <div className="container-page pt-6 pb-10 md:pb-14">
         <nav aria-label="Breadcrumb" className="mb-8 text-sm">
