@@ -4,7 +4,7 @@ import landsLogo from "@/public/images/companies/Greenway Lands.jpg";
 import uniqueLogo from "@/public/images/companies/Unique International Collage.jpg";
 import technicalLogo from "@/public/images/companies/Greenway Technical Collage.jpg";
 import visaLogo from "@/public/images/companies/Greenway Visa Center.jpg";
-import grandHomePhoto from "@/public/images/companies/Grand Home.jpg";
+import grandHomeLogo from "@/public/images/companies/Grand Home.jpg";
 import languageLogo from "@/public/images/companies/languageCenter.jpg";
 import manasaLogo from "@/public/images/companies/Manasa.jpg";
 
@@ -134,12 +134,8 @@ export const groupCompanies: GroupCompany[] = [
     slug: "grandhome",
     name: "Greenway Grand Home",
     kind: "Caregiver & housekeeping training",
-    // A photo of the building for now; swap for the logo when it arrives. The crop shows the entrance and the
-    // trainees (the sign is too small to read at tile size) and keeps the photographer's watermark out of view.
-    logo: grandHomePhoto,
+    logo: grandHomeLogo,
     logoFit: "cover",
-    logoPosition: "center 75%",
-    logoIsPhoto: true,
     summary:
       "A multi-storey residential training centre with more than 500 trainees, preparing people for caregiving and housekeeping jobs abroad.",
     highlights: [
