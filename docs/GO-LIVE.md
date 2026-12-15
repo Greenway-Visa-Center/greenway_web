@@ -21,7 +21,7 @@ For background on each service and the full list of settings, see [DEPLOYMENT-GU
 | 2   | Neon production database created                                                    | ✅ Done                                                 |
 | 3   | Database tables created (migrations)                                                | ✅ Done (9 of 9)                                        |
 | 4   | Secrets and `.env.prod.local`                                                       | [Step 2](#step-2-secrets-and-envprodlocal)              |
-| 5   | Email sending (Resend)                                                              | [Step 3](#step-3-email-sending-resend)                  |
+| 5   | Email sending (Google Workspace)                                                    | [Step 3](#step-3-email-sending)                         |
 | 6   | Bot protection (Cloudflare Turnstile)                                               | [Step 4](#step-4-bot-protection-cloudflare-turnstile)   |
 | 7   | Netlify: protect the old site, add settings, connect GitHub                         | [Steps 5–7](#step-5-check-who-owns-the-netlify-project) |
 | 8   | Check, then publish                                                                 | [Steps 8–9](#step-8-check-the-new-version-privately)    |
@@ -82,11 +82,46 @@ APP_URL=https://greenwayvisacenter.lk
 
 ---
 
-## Step 3: Email sending (Resend)
+## Step 3: Email sending
 
-The website sends two kinds of email: an alert to staff for each new enquiry, and a confirmation to the visitor. Resend sends them on the website's behalf.
+The website sends an alert to staff for each new enquiry, a confirmation to the visitor, newsletter confirmations and security alerts. It can send them in two ways:
 
-### Which address do emails come from?
+- **Google Workspace (chosen):** the website signs in to the `inquiry@greenwayvisacenter.lk` mailbox and sends from it. No extra account is needed.
+- **Resend (alternative):** a separate email service. See [Alternative: Resend](#alternative-resend) below.
+
+If both are set up, Google Workspace is used.
+
+### Google Workspace
+
+**Already done on the domain** (checked 15 December 2026): MX, SPF (`include:_spf.google.com`) and the DKIM record (`google._domainkey`) are in Cloudflare.
+
+1. **2-Step Verification** for the sending mailbox. Signed in as that mailbox: **myaccount.google.com → Security → 2-Step Verification → Get started**.
+   If it's missing or greyed out, the Workspace admin allows it first: **admin.google.com → Security → Authentication → 2-step verification → Allow users to turn on 2-Step Verification → Save**.
+2. **App password.** Still signed in as that mailbox, open **myaccount.google.com/apppasswords**, name it `Website` and press **Create**. Copy the 16-letter code: it's shown only once. It becomes `SMTP_PASS`. Never put it in the code or a chat.
+   - "The setting you're looking for is not available": 2-Step Verification isn't on yet, or the admin has blocked App passwords.
+   - Changing the mailbox's normal password **cancels all its App passwords**. Make a new one and update `SMTP_PASS` in Netlify.
+3. **DKIM switched on.** Signed in as the admin: **admin.google.com → Apps → Google Workspace → Gmail → Authenticate email**. The status must say **Authenticating email**; if it says **Not authenticating**, press **Start authentication**.
+4. **DMARC.** In **Cloudflare → greenwayvisacenter.lk → DNS → Records → Add record**: Type `TXT`, Name `_dmarc`, Content `v=DMARC1; p=none; rua=mailto:inquiry@greenwayvisacenter.lk`. After a few weeks of correct sending, change `p=none` to `p=quarantine`.
+5. **Netlify → Project configuration → Environment variables**, then redeploy (**Deploys → Trigger deploy → Deploy site**):
+
+   | Name             | Value                                                    |
+   | ---------------- | -------------------------------------------------------- |
+   | `SMTP_USER`      | `inquiry@greenwayvisacenter.lk` (the full address)      |
+   | `SMTP_PASS`      | The App password from item 2 (mark it **secret**)        |
+   | `EMAIL_FROM`     | `Greenway Visa Center <inquiry@greenwayvisacenter.lk>`  |
+   | `EMAIL_REPLY_TO` | Where visitors' replies go, e.g. `inquiry@…` or `info@…` |
+
+   `SMTP_HOST` (`smtp.gmail.com`) and `SMTP_PORT` (`465`) are the defaults, so they don't need adding.
+   `EMAIL_FROM` must be the same mailbox as `SMTP_USER`, or an alias added in that mailbox's Gmail **Settings → Accounts → Send mail as**. Otherwise Gmail replaces it.
+6. **Test:** on the live site, **Console → System**. The Email check should say **Email (Google Workspace)** and **Sending as …**. Press **Send test email**, then send one real enquiry with a personal Gmail address. Check both arrive in the **inbox**, not Spam. Website emails also appear in the mailbox's **Sent** folder.
+
+> **Daily limit:** Google Workspace sends up to about 2,000 emails a day per mailbox. Each enquiry uses 1–2. Don't use it for newsletters to the whole list: bulk sending can get the mailbox suspended. Export the list to a newsletter tool instead.
+
+### Alternative: Resend
+
+Only needed if you stop using Google Workspace for website email. Remove `SMTP_USER` and `SMTP_PASS` from Netlify so Resend is used.
+
+#### Which address do emails come from?
 
 **Visitors see the name "Greenway Visa Center", and when they press Reply, the reply goes to `info@greenwayvisacenter.lk`.** That's set by `EMAIL_REPLY_TO`, whatever the sending address is.
 
@@ -100,11 +135,11 @@ The **sending address** is the technical "From" address. There are two choices, 
 | Effect on your Google email | None: if automatic emails are ever marked as spam, only the `mail.` subdomain's reputation suffers | Shares the reputation of the domain your staff email from. Low risk at this site's volume, but not zero |
 | Extra mailbox needed        | No. `enquiries@mail…` doesn't need to exist as an inbox                                            | No. `info@` already exists                                                                              |
 
-**Why Option A is the default:** your real email (Google Workspace) uses `greenwayvisacenter.lk`. Keeping the website's automatic emails on a separate subdomain means a problem with them can never push staff emails from `info@` into customers' Spam folders. It's the setup email providers recommend, and it costs nothing extra.
+**Why Option A is the Resend default:** your real email (Google Workspace) uses `greenwayvisacenter.lk`. Keeping the website's automatic emails on a separate subdomain means a problem with them can never push staff emails from `info@` into customers' Spam folders. It's the setup email providers recommend, and it costs nothing extra.
 
 **Option B is fine if you prefer it.** Resend's records don't clash with Google's (Resend uses its own record names, `send` and `resend._domainkey`), so `info@` keeps working normally in Google Workspace.
 
-### Steps
+#### Steps
 
 1. Sign up at **resend.com** with `info@greenwayvisacenter.lk`.
 2. **Domains → Add domain:**
@@ -118,7 +153,7 @@ The **sending address** is the technical "From" address. There are two choices, 
    - Set **Proxy status: DNS only** if Cloudflare offers the choice.
    - **Add new records only.** Never edit or delete the existing Google records (MX, `v=spf1 include:_spf.google.com`, `google._domainkey`, `google-site-verification`).
 4. In Resend, press **Verify** and wait until the domain shows **Verified** (usually minutes, sometimes up to a few hours).
-5. **Add a DMARC record** (the domain doesn't have one yet). In Cloudflare, add:
+5. **Add a DMARC record** (skip if you already added it for Google Workspace). In Cloudflare, add:
    - Type `TXT`, Name `_dmarc`, Content `v=DMARC1; p=none; rua=mailto:info@greenwayvisacenter.lk`
 
    After a few weeks of correct sending, change `p=none` to `p=quarantine`.
@@ -196,8 +231,8 @@ Otherwise the company's live website stays in someone else's account, and their 
 | `APP_URL`                        | `https://greenwayvisacenter.lk`              |
 | `NEXT_PUBLIC_TURNSTILE_SITE_KEY` | Turnstile site key (Step 4)                  |
 | `TURNSTILE_SECRET_KEY`           | Turnstile secret key (Step 4)                |
-| `RESEND_API_KEY`                 | The `re_…` key (Step 3)                      |
-| `EMAIL_FROM`                     | From Step 3, item 7                          |
+| `SMTP_USER`, `SMTP_PASS`         | Google Workspace sending (Step 3)            |
+| `EMAIL_FROM`                     | From Step 3                                  |
 | `EMAIL_REPLY_TO`                 | `info@greenwayvisacenter.lk`                 |
 | `STAFF_NOTIFY_EMAILS`            | `info@greenwayvisacenter.lk`                 |
 

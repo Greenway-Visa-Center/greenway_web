@@ -1,9 +1,9 @@
 import { and, count, eq, gte, or, isNull, sql } from "drizzle-orm";
-import { Resend } from "resend";
 import { db } from "@/lib/db";
 import { user } from "@/lib/db/auth-schema";
 import { auditLog } from "@/lib/db/schema";
 import { logActivity } from "@/lib/audit";
+import { mailProvider, sendMail } from "@/lib/mailer";
 
 /*
  * Security alerts for super admins (Phase 8).
@@ -25,7 +25,7 @@ export async function checkFailedSignIns(email: string) {
 
     await logActivity({ actorId: null, action: "auth.alert", summary: `${THRESHOLD} failed sign-ins for ${email} within 15 minutes`, security: true, details: { email } });
 
-    if (!process.env.RESEND_API_KEY) return;
+    if (!mailProvider()) return;
     const admins = await db
       .select({ email: user.email })
       .from(user)
@@ -33,8 +33,7 @@ export async function checkFailedSignIns(email: string) {
     if (admins.length === 0) return;
 
     const appUrl = (process.env.APP_URL || "http://localhost:3000").replace(/\/$/, "");
-    const { error } = await new Resend(process.env.RESEND_API_KEY).emails.send({
-      from: process.env.EMAIL_FROM || "Greenway Visa Center <onboarding@resend.dev>",
+    const r = await sendMail({
       to: admins.map((a) => a.email),
       subject: `Security alert: ${THRESHOLD} failed sign-ins on the staff console`,
       text: [
@@ -48,7 +47,7 @@ export async function checkFailedSignIns(email: string) {
         `${appUrl}/admin/activity?view=security`,
       ].join("\n"),
     });
-    if (error) console.error("[security] alert email failed", error);
+    if (!r.ok) console.error("[security] alert email failed:", r.error);
   } catch (e) {
     console.error("[security] failed sign-in check failed", e);
   }

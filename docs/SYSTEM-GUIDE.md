@@ -66,7 +66,7 @@ In order. "Who" is **Owner** (business), **Dev** (developer) or **Both**.
 | 10  | Enter real content in the console: contact details, hours, notifications, IELTS batches, popup, FAQs, team, testimonials (with written permission)                                                                     | Owner + staff         | Sections without content hide themselves                                                                                                                              |
 | 11  | Content a developer adds in code: **About page founding text**, **Terms fee and refund clause**, **13 destination photos** (South Korea, Austria and all 11 tourist countries), **a hero photo at least 2400 px wide** | Owner sends, Dev adds | The About and Terms pages still show `[…]` placeholders                                                                                                               |
 | 12  | Eligibility check: press **Publish** once ("Original form"), confirm the budget amounts, add the nursing branch when consultants give the criteria                                                                     | Owner + staff         | [ELIGIBILITY-BUILDER-GUIDE.md](ELIGIBILITY-BUILDER-GUIDE.md)                                                                                                          |
-| 13  | **Legal review** of the Privacy Policy and Terms against Sri Lanka's PDPA (No. 9 of 2022): retention period, that Resend processes email in the US, consent wording                                                    | Owner + adviser       | Then update the dates in `lib/legal.ts` and remove the "Draft for review" note                                                                                        |
+| 13  | **Legal review** of the Privacy Policy and Terms against Sri Lanka's PDPA (No. 9 of 2022): retention period, that Google Workspace processes email outside Sri Lanka, consent wording                                                    | Owner + adviser       | Then update the dates in `lib/legal.ts` and remove the "Draft for review" note                                                                                        |
 | 14  | Go-live checks on a computer **and** a phone                                                                                                                                                                           | Both                  | DEPLOYMENT-GUIDE Step 8. Include: upload a full-size **iPhone** photo in the console (checks the in-browser resize), and confirm emails reach Gmail's inbox, not Spam |
 | 15  | Delete test enquiries, subscribers and batches made during checks                                                                                                                                                      | Dev                   |                                                                                                                                                                       |
 
@@ -493,9 +493,9 @@ Next morning: sign in again
 | Security alert                | All super admins                                                | 5 failed sign-ins in 15 minutes | Plain text                                                                                                                                                                 |
 | Test email                    | Whoever presses it                                              | System page                     | —                                                                                                                                                                          |
 
-All are sent through **Resend**. Sending happens after the visitor's response, so a slow or failing email never affects them.
+All are sent by `lib/mailer.ts`: through **Google Workspace** (the `inquiry@` mailbox, over SMTP) when `SMTP_USER` and `SMTP_PASS` are set, otherwise through **Resend** when `RESEND_API_KEY` is set, otherwise skipped (enquiries are still saved). Sending happens after the visitor's response, so a slow or failing email never affects them. Full setup: [GO-LIVE.md, Step 3](GO-LIVE.md#step-3-email-sending).
 
-### What needs to be done
+### What needs to be done (Resend; for Google Workspace see GO-LIVE.md)
 
 1. **Business email exists** (`info@…`), with its own DNS records (MX, SPF, DKIM) from Google Workspace or Zoho.
 2. **Resend domain:** add **`mail.greenwayvisacenter.lk`** (a subdomain keeps any sending problems away from the main inbox's reputation). Add exactly the DNS records Resend shows, in Cloudflare as **DNS only**. Wait for **Verified**.
@@ -509,6 +509,7 @@ All are sent through **Resend**. Sending happens after the visitor's response, s
 
 ### Limits to watch
 
+- Google Workspace: about **2,000 emails a day** per mailbox. Website emails appear in the mailbox's **Sent** folder. If its normal password changes, its App password stops working: make a new one and update `SMTP_PASS`. The System page's test email shows Google's reason when sending fails.
 - Resend free plan: **100 emails a day**, ~3,000 a month. Each enquiry uses 1–2 emails (alert + confirmation). Around **50 enquiries in one day** reaches the limit; after that emails stop until the next day (enquiries are still saved). Upgrade to Pro before a big ad campaign.
 - Resend → **Emails** shows every message and whether it was delivered, bounced or marked as spam.
 
@@ -535,7 +536,7 @@ The daily job deletes automatically (rules shown on the System page and in the P
 "Activity" means the enquiry changed or someone added a note to it.
 
 - **Privacy requests** ("delete my data"): Inquiries → open → **Delete** (Admins), Newsletter → **Remove**. The activity log keeps a note that it happened, without personal details.
-- **Where data is stored:** the database in the United States (Neon, Ohio); the site's server code runs there too (Netlify); email goes through Resend (US); Turnstile runs on Cloudflare's network. (Updated 3 Dec 2026 for the move to Netlify.) The Privacy Policy says this; the legal adviser should confirm it.
+- **Where data is stored:** the database in the United States (Neon, Ohio); the site's server code runs there too (Netlify); email goes through Google Workspace (Google's servers, outside Sri Lanka); Turnstile runs on Cloudflare's network. (Updated 3 Dec 2026 for the move to Netlify.) The Privacy Policy says this; the legal adviser should confirm it.
 - **Consent:** the contact form has an unticked consent box; the eligibility check shows consent wording next to the submit button.
 
 ---

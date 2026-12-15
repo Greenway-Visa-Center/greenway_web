@@ -63,7 +63,7 @@ export function SystemControls({ initial, lastCleanup, oldOpenEnquiries }: { ini
         <Button disabled={pending || !dirty} onClick={() => act(() => saveSystemSettings(v), () => setSaved(v))}>{pending ? "Saving…" : "Save retention and maintenance settings"}</Button>
       </div>
 
-      <Panel title="Email" description="Sends a test email to your own address using the live settings, so you can check delivery (and that it doesn't land in Spam) after setting up Resend.">
+      <Panel title="Email" description="Sends a test email to your own address using the live settings, so you can check delivery (and that it doesn't land in Spam) after changing the email settings.">
         <Button variant="outline" size="sm" disabled={pending} onClick={() => act(sendTestEmail)}>Send me a test email</Button>
       </Panel>
 

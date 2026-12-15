@@ -1,11 +1,11 @@
 "use server";
 
 import { revalidatePath, updateTag } from "next/cache";
-import { Resend } from "resend";
 import { logActivity } from "@/lib/audit";
 import { assertPermission, ForbiddenError } from "@/lib/auth-guard";
 import { runCleanup, type CleanupReport } from "@/lib/cleanup";
 import { db } from "@/lib/db";
+import { mailFrom, mailProvider, sendMail } from "@/lib/mailer";
 import { siteSettings } from "@/lib/db/schema";
 import { CACHE_TAGS } from "@/lib/settings";
 import { loadSystemFresh, SYSTEM_KEY, systemSettingsSchema, type SystemSettings } from "@/lib/system";
@@ -55,33 +55,34 @@ export async function cleanupNow(): Promise<SystemResult> {
   });
 }
 
-/** Send a test email to the signed-in super admin, with the live Resend settings. */
+/** Send a test email to the signed-in super admin, with the live email settings. */
 export async function sendTestEmail(): Promise<SystemResult> {
   try {
     const actor = await assertPermission("system.manage");
-    if (!process.env.RESEND_API_KEY) return { ok: false, error: "RESEND_API_KEY is not set, so no emails can be sent." };
-    const from = process.env.EMAIL_FROM || "Greenway Visa Center <onboarding@resend.dev>";
-    const { error } = await new Resend(process.env.RESEND_API_KEY).emails.send({
-      from,
+    const provider = mailProvider();
+    if (!provider) return { ok: false, error: "No email service is set up: add SMTP_USER and SMTP_PASS (Google Workspace) or RESEND_API_KEY." };
+    const from = mailFrom(provider);
+    const via = provider === "smtp" ? "Google Workspace" : "Resend";
+    const r = await sendMail({
       to: actor.email,
       subject: "Test email from the Greenway staff console",
       text: [
         `Hello ${actor.name},`,
         "",
         "This is a test from Admin → System. If you're reading it, email sending works.",
-        `Sent as: ${from}`,
+        `Sent as: ${from}, through ${via}`,
         "",
-        "Check it arrived in your inbox, not Spam. If it went to Spam, check the domain's SPF, DKIM and DMARC records in Resend.",
+        "Check it arrived in your inbox, not Spam. If it went to Spam, check the domain's SPF, DKIM and DMARC records.",
       ].join("\n"),
     });
-    // Resend's own message (e.g. "domain is not verified") is the most useful thing to show
-    if (error) return { ok: false, error: `Resend refused it: ${error.message}` };
-    await logActivity({ actorId: actor.id, action: "system.test_email", summary: `Sent a test email to ${actor.email}` });
-    return { ok: true, message: `Test email sent to ${actor.email} from ${from}. Check your inbox (and Spam).` };
+    // The service's own reason (e.g. "domain is not verified", wrong App password) is the most useful thing to show
+    if (!r.ok) return { ok: false, error: r.error };
+    await logActivity({ actorId: actor.id, action: "system.test_email", summary: `Sent a test email to ${actor.email} through ${via}` });
+    return { ok: true, message: `Test email sent to ${actor.email} from ${from} through ${via}. Check your inbox (and Spam).` };
   } catch (e) {
     if (e instanceof ForbiddenError) return { ok: false, error: e.message };
     console.error("[system] test email failed", e);
-    return { ok: false, error: "Couldn't send it. Check Vercel's logs." };
+    return { ok: false, error: "Couldn't send it. Check the hosting logs." };
   }
 }
 

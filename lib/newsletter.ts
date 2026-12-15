@@ -2,10 +2,10 @@ import "server-only";
 import { randomBytes } from "node:crypto";
 import { after } from "next/server";
 import { eq } from "drizzle-orm";
-import { Resend } from "resend";
 import ConfirmSubscriptionEmail from "@/emails/confirm-subscription";
 import { logActivity } from "@/lib/audit";
 import { db } from "@/lib/db";
+import { sendMail } from "@/lib/mailer";
 import { newsletterSubscribers } from "@/lib/db/schema";
 import { getContact } from "@/lib/settings";
 
@@ -33,21 +33,15 @@ export const listUnsubscribeHeaders = (token: string) => ({
 });
 
 async function sendConfirmation(email: string, token: string) {
-  if (!process.env.RESEND_API_KEY) {
-    console.info("[newsletter] confirmation not sent: RESEND_API_KEY is not set");
-    return;
-  }
   try {
-    const resend = new Resend(process.env.RESEND_API_KEY);
     const contact = await getContact();
-    const { error } = await resend.emails.send({
-      from: process.env.EMAIL_FROM || "Greenway Visa Center <onboarding@resend.dev>",
+    const r = await sendMail({
       to: email,
       replyTo: process.env.EMAIL_REPLY_TO || contact.email,
       subject: "Please confirm your subscription",
       react: ConfirmSubscriptionEmail({ confirmUrl: confirmUrl(token), contact }),
     });
-    if (error) console.error("[newsletter] confirmation email failed", error);
+    if (!r.ok) console.error(`[newsletter] confirmation email ${r.skipped ? "skipped" : "failed"}:`, r.error);
   } catch (e) {
     console.error("[newsletter] confirmation email failed", e);
   }

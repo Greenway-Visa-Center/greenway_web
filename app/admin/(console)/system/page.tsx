@@ -7,6 +7,7 @@ import { requirePermission } from "@/lib/auth-guard";
 import { db } from "@/lib/db";
 import { user } from "@/lib/db/auth-schema";
 import { auditLog, inquiries, media } from "@/lib/db/schema";
+import { mailStatus } from "@/lib/mailer";
 import { loadSystemFresh } from "@/lib/system";
 import { loadSettingsFresh } from "@/lib/settings";
 
@@ -35,13 +36,14 @@ export default async function SystemPage() {
   }
 
   // Email
-  const from = process.env.EMAIL_FROM ?? "";
+  const mail = mailStatus();
+  const mailLabel = mail.provider === "smtp" ? "Email (Google Workspace)" : mail.provider === "resend" ? "Email (Resend)" : "Email";
   checks.push(
-    !process.env.RESEND_API_KEY
-      ? { label: "Email (Resend)", status: "error", detail: "RESEND_API_KEY is not set: no emails are sent" }
-      : from.includes("resend.dev")
-        ? { label: "Email (Resend)", status: "warn", detail: "Using Resend's test sender: only the account owner receives emails. Verify the domain before launch." }
-        : { label: "Email (Resend)", status: "ok", detail: `Sending as ${from}` },
+    !mail.provider
+      ? { label: mailLabel, status: "error", detail: "No email service is set up (SMTP_USER/SMTP_PASS or RESEND_API_KEY): no emails are sent" }
+      : mail.warning
+        ? { label: mailLabel, status: "warn", detail: mail.warning }
+        : { label: mailLabel, status: "ok", detail: `Sending as ${mail.from}` },
   );
   const savedRecipients = await loadSettingsFresh()
     .then((s) => s.notifications.staffEmails)

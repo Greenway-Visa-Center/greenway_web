@@ -1,6 +1,6 @@
 # Greenway Visa Center — website and staff console
 
-Next.js 16 (App Router) · React 19 · TypeScript · Tailwind CSS v4 · Zod 4 · Drizzle ORM on Neon Postgres · Better Auth · Resend · Cloudflare Turnstile.
+Next.js 16 (App Router) · React 19 · TypeScript · Tailwind CSS v4 · Zod 4 · Drizzle ORM on Neon Postgres · Better Auth · Google Workspace SMTP or Resend · Cloudflare Turnstile.
 
 ## Run it
 

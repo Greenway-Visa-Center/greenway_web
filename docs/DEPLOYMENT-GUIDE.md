@@ -122,6 +122,8 @@ Development currently uses the Neon database in `.env.local`, which contains **t
 
 ## Step 4: Email sending (Resend)
 
+> **Now sent through Google Workspace instead.** The site sends from the `inquiry@` mailbox when `SMTP_USER` and `SMTP_PASS` are set. See [GO-LIVE.md, Step 3](GO-LIVE.md#step-3-email-sending). The Resend steps below are the alternative.
+
 Create the Resend account with **`info@greenwayvisacenter.lk`** (not a personal address), so the business owns it. Then:
 
 1. Resend → **Domains → Add domain** → use a subdomain: **`mail.greenwayvisacenter.lk`**. This keeps any sending problems away from your main inbox's reputation.
