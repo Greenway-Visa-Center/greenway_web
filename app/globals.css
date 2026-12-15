@@ -158,6 +158,10 @@
   --animate-aurora-a: aurora-a 26s ease-in-out infinite alternate;
   --animate-aurora-b: aurora-b 32s ease-in-out infinite alternate;
   --animate-aurora-c: aurora-c 22s ease-in-out infinite alternate;
+  /* Festival themes (components/festive): durations and delays are varied per item inline */
+  --animate-twinkle: twinkle 3s ease-in-out infinite;
+  --animate-sparkle: sparkle 4s ease-in-out infinite;
+  --animate-sway: sway 5s ease-in-out infinite;
 
   @keyframes route {
     to { stroke-dashoffset: -140; }
@@ -183,6 +187,18 @@
   }
   @keyframes aurora-c {
     to { transform: translate3d(-12%, 14%, 0) scale(0.9); }
+  }
+  @keyframes twinkle {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.35; }
+  }
+  @keyframes sparkle {
+    0%, 100% { opacity: 0.15; transform: scale(0.55) rotate(0deg); }
+    50% { opacity: 0.95; transform: scale(1) rotate(45deg); }
+  }
+  @keyframes sway {
+    0%, 100% { transform: rotate(-5deg); }
+    50% { transform: rotate(5deg); }
   }
 }
 

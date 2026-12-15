@@ -6,6 +6,7 @@ import { usePathname } from "next/navigation";
 import { AnimatePresence, motion, useMotionValueEvent, useScroll, useSpring } from "motion/react";
 import { EASE_OUT } from "@/components/motion/motion";
 import { Brand, BrandMark } from "@/components/site/brand";
+import { FestiveSlot } from "@/components/festive/festival-provider";
 import { buttonVariants } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import { ChevronDownIcon, CloseIcon, MenuIcon } from "@/components/icons";
@@ -84,7 +85,11 @@ export function Header({ ieltsLabel }: { ieltsLabel?: string } = {}) {
       >
         {/* Once scrolled: a little tighter (desktop), and a fine gold line along the bottom shows reading progress */}
         <div className={cn("container-page flex items-center gap-2.5 py-2.5 transition-[padding] duration-300 md:gap-6", scrolled ? "md:py-2" : "md:py-3.5")}>
-          <Brand />
+          {/* relative: a festival theme can put something on the logo mark (Admin → Festival themes) */}
+          <div className="relative">
+            <Brand />
+            <FestiveSlot slot="logo" />
+          </div>
           <nav aria-label="Main" className="ml-2 hidden gap-1 xl:ml-4 text-[15px] font-medium desk:flex">
             {mainNav.map((item) =>
               "mega" in item ? (
@@ -136,6 +141,8 @@ export function Header({ ieltsLabel }: { ieltsLabel?: string } = {}) {
           </div>
         </div>
 
+        {/* Festival lights hang below the header (before the menus, so open menus cover them) */}
+        <FestiveSlot slot="lights" />
         <AnimatePresence>
           {mega && (
             <motion.div

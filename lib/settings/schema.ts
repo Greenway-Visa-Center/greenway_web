@@ -1,5 +1,6 @@
 import { z } from "zod";
 import { isLkPhone } from "@/lib/phone";
+import { FESTIVAL_DEFAULTS, festivalsSchema } from "@/lib/festivals";
 
 /*
  * Editable site settings (docs/BACKEND-PLAN.md §4.2, "Site settings").
@@ -86,6 +87,8 @@ export const SETTINGS_SCHEMAS = {
   hours: hoursSchema,
   figures: figuresSchema,
   notifications: notificationsSchema,
+  /** Admin → Festival themes (lib/festivals.ts) */
+  festivals: festivalsSchema,
 } as const;
 export type SettingsKey = keyof typeof SETTINGS_SCHEMAS;
 export type SiteSettings = { [K in SettingsKey]: z.infer<(typeof SETTINGS_SCHEMAS)[K]> };
@@ -114,6 +117,7 @@ export const SETTINGS_DEFAULTS: SiteSettings = {
   },
   figures: { heritageYears: 40 },
   notifications: { staffEmails: [] },
+  festivals: FESTIVAL_DEFAULTS,
 };
 
 /* ---------- Derived values used across the site ---------- */

@@ -19,6 +19,7 @@ const LABELS: Record<SettingsKey, string> = {
   hours: "opening hours",
   figures: "key figures",
   notifications: "enquiry alert recipients",
+  festivals: "festival themes",
 };
 
 /** Which fields changed, for the activity log (values only for short, non-personal fields). */
@@ -28,7 +29,8 @@ function changedFields(before: Record<string, unknown>, after: Record<string, un
 
 export async function saveSettings(key: SettingsKey, value: unknown): Promise<SettingsResult> {
   try {
-    const actor = await assertPermission(key === "notifications" ? "settings.notifications" : "settings.manage");
+    // Festival themes are website content, managed alongside promotions (Admin → Festival themes)
+    const actor = await assertPermission(key === "notifications" ? "settings.notifications" : key === "festivals" ? "content.manage" : "settings.manage");
     const schema = SETTINGS_SCHEMAS[key];
     if (!schema) return { ok: false, error: "Unknown settings group." };
 

@@ -78,6 +78,7 @@ export const KeyIcon = make(<><circle cx="8" cy="15" r="4" /><path d="M11 12l9-9
 export const CopyIcon = make(<><rect x="8" y="8" width="12" height="12" rx="2" /><path d="M16 8V6a2 2 0 00-2-2H6a2 2 0 00-2 2v8a2 2 0 002 2h2" /></>, { strokeWidth: 1.8 });
 export const ActivityIcon = make(<path d="M3 12h4l3-8 4 16 3-8h4" />, { strokeWidth: 1.8 });
 export const MegaphoneIcon = make(<><path d="M3 11v2a1 1 0 001 1h2l5 4V6L6 10H4a1 1 0 00-1 1z" /><path d="M15 8.5a4 4 0 010 7M18 6a7 7 0 010 12" /></>, { strokeWidth: 1.8 });
+export const SparkleIcon = make(<><path d="M10 3c.6 4.2 2.8 6.4 7 7-4.2.6-6.4 2.8-7 7-.6-4.2-2.8-6.4-7-7 4.2-.6 6.4-2.8 7-7z" /><path d="M18 14c.3 1.8 1.2 2.7 3 3-1.8.3-2.7 1.2-3 3-.3-1.8-1.2-2.7-3-3 1.8-.3 2.7-1.2 3-3z" /></>, { strokeWidth: 1.7 });
 export const SlidersIcon = make(<path d="M4 6h10M18 6h2M4 12h4M12 12h8M4 18h12M20 18h0M14 4v4M8 10v4M16 16v4" />, { strokeWidth: 1.8 });
 export const ServerIcon = make(<><rect x="4" y="4" width="16" height="7" rx="2" /><rect x="4" y="13" width="16" height="7" rx="2" /><path d="M8 7.5h.01M8 16.5h.01" /></>, { strokeWidth: 1.8 });
 

@@ -2,6 +2,7 @@ import Link from "next/link";
 import { NewsletterForm } from "@/components/site/newsletter-form";
 import { BrandMark } from "@/components/site/brand";
 import { SecurityPattern } from "@/components/motion/premium";
+import { FestiveSlot } from "@/components/festive/festival-provider";
 import {
   FacebookIcon,
   InstagramIcon,
@@ -80,6 +81,8 @@ export async function Footer() {
     <footer className="relative overflow-hidden bg-deep text-on-deep-muted">
       {/* Passport-style security print, kept very faint behind the small text */}
       <SecurityPattern className="text-gold-light/[.05]" />
+      {/* Festival decoration along the top edge (Admin → Festival themes) */}
+      <FestiveSlot slot="footer" />
       <div className="container-page relative pt-9 pb-[120px] md:pt-16 md:pb-8">
         {/* Desktop: contact and newsletter columns get more room than the link lists, so the
             "Part of Greenway Group" badge and the email field don't get squeezed */}

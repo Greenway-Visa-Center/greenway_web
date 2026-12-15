@@ -122,7 +122,7 @@ export function CurtainReveal({ children, className }: { children: React.ReactNo
  * Decorative: hidden from screen readers, because the message beside it already says the same thing.
  * The ink texture is an SVG filter.
  */
-export function ApprovalStamp({ label, sub, tone = "green", className }: { label: string; sub?: string; tone?: "green" | "gold"; className?: string }) {
+export function ApprovalStamp({ label, sub, note, tone = "green", className }: { label: string; sub?: string; /** Extra line, e.g. a festival greeting */ note?: string; tone?: "green" | "gold"; className?: string }) {
   const filterId = `ink-${useId().replace(/:/g, "")}`;
   const color = tone === "green" ? "text-primary" : "text-gold-text";
   return (
@@ -146,6 +146,7 @@ export function ApprovalStamp({ label, sub, tone = "green", className }: { label
       >
         <span className="text-[17px] font-bold tracking-[.14em] uppercase">{label}</span>
         {sub && <span className="mt-1 font-mono text-[11px] font-semibold tracking-[.12em] uppercase opacity-85">{sub}</span>}
+        {note && <span className="mt-1 border-t border-current/40 pt-1 text-[10px] font-semibold tracking-[.16em] uppercase opacity-90">{note}</span>}
       </span>
     </motion.span>
   );

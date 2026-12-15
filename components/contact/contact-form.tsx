@@ -9,6 +9,7 @@ import { TurnstileField, type TurnstileHandle } from "@/components/ui/turnstile-
 import { AlertCircleIcon, AlertTriangleIcon, SpinnerIcon } from "@/components/icons";
 import { SuccessCheck } from "@/components/motion/effects";
 import { ApprovalStamp } from "@/components/motion/premium";
+import { FestiveStampDecoration, useFestiveStampNote } from "@/components/festive/festival-provider";
 import { formMessage } from "@/lib/form-messages";
 import { formatDay, type PublicBatch } from "@/lib/ielts";
 
@@ -27,6 +28,7 @@ export function ContactForm({ defaultService, ieltsBatches = [] }: { defaultServ
 
 function EnquiryForm({ defaultService, ieltsBatches, onReset }: { defaultService?: string; ieltsBatches: PublicBatch[]; onReset: () => void }) {
   const contact = useContact();
+  const festiveNote = useFestiveStampNote();
   const [state, action, pending] = useActionState(submitEnquiry, initial);
   const alertRef = useRef<HTMLDivElement>(null);
   const turnstileRef = useRef<TurnstileHandle>(undefined);
@@ -52,7 +54,11 @@ function EnquiryForm({ defaultService, ieltsBatches, onReset }: { defaultService
       <div role="status" className="flex flex-col items-start gap-3.5 py-6">
         <div className="flex items-center gap-5">
           <SuccessCheck />
-          <ApprovalStamp label="Received" sub={state.ref} />
+          {/* During a festival (Admin → Festival themes) the stamp gets a small decoration and a greeting line */}
+          <span className="relative inline-block">
+            <ApprovalStamp label="Received" sub={state.ref} note={festiveNote} />
+            <FestiveStampDecoration />
+          </span>
         </div>
         <h2 id="form-h" className="font-display text-[30px] text-heading">Thank you — your enquiry is in</h2>
         <p className="text-base leading-relaxed text-muted">

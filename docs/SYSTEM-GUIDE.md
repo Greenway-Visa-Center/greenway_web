@@ -305,6 +305,16 @@ Shown through next/image (resized per screen, cached on Netlify's CDN)
 1. The page comes from Netlify's cache (fast). It was built from the latest saved settings and content.
 2. When staff **save** something in the console, the matching cache is cleared and the pages are rebuilt on the next visit. **Changes appear within seconds.** No deploy, no developer.
 3. Date-based things (closures, IELTS batches, scheduled popups) also refresh **at least hourly**, and the **daily job at 00:05** refreshes them at midnight so "Closed today" and "Next batch" switch on time.
+4. **Festival themes** (Console → Festival themes) work like scheduled popups: the visitor's browser checks today's Sri Lanka date and shows the festival that's on, so themes start and stop on the right day by themselves, every year.
+
+### Festival themes
+
+- **Where:** Console → **Festival themes** (staff who can manage promotions and content). Today: **Christmas** (snow, lights, snowy footer, festive stamp, Santa hat, snowflake surprise, stars) and **New Year** (gold confetti, gold lights, firework, stars, stamp).
+- **Each festival:** an on/off switch, yearly dates (a window can cross New Year, e.g. 31 Dec – 2 Jan), a tick box for each effect, and the greeting bar's text and link (`{year}` shows the coming year). If two windows overlap, the shorter one shows.
+- **Preview:** the Preview button opens the website with that theme in your browser only (it uses the saved settings; "End the preview" on the page returns to normal).
+- **Visitors:** a small button at the bottom left turns the moving effects off (remembered on that device). Visitors whose device asks for reduced motion get still decorations only. The greeting bar can be closed.
+- **Speed:** no festive code is downloaded unless a festival is on.
+- **Adding a festival** (developer, about a day each): add it to `lib/festivals.ts`, add its artwork in `components/festive/themes/`, and register it in `components/festive/festival-provider.tsx`. Ideas: Thai Pongal, Independence Day, Sinhala & Tamil New Year, Vesak, Ramadan and the Eids, Deepavali.
 4. Popups and the top banner check their start/end times **in the visitor's browser**, so they switch on and off exactly on time even on a cached page.
 5. **If the database is down**, pages use the built-in defaults (contact details, hours, FAQs, the original eligibility form) instead of breaking.
 

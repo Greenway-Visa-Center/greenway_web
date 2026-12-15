@@ -206,6 +206,8 @@ The project is ready for Netlify: `netlify.toml` sets the build, Netlify's Next.
 
 ## Switching the domain from the old website
 
+> **Current plan:** the old site's Netlify project (`delightful-genie-514546`) is being connected to GitHub instead, so no domain switch is needed. Follow [GO-LIVE.md](GO-LIVE.md). The steps below apply only if you ever move the site to a different Netlify project.
+
 `greenwayvisacenter.lk` currently shows the **old website, also hosted on Netlify**. The domain itself isn't held by Netlify: it's registered with the .lk registry and its DNS is managed in **Cloudflare**, where two records send visitors to Netlify. Going live means moving the domain from the old Netlify site to the new one, and pointing the records at the new site.
 
 A custom domain can belong to **only one Netlify site at a time**, so the switch is: remove it from the old site, add it to the new site, update the records. The site is unavailable for a few minutes in between, so do it at a quiet time.

@@ -34,6 +34,7 @@ import { KenBurns, Reveal, Stagger, StaggerItem } from "@/components/motion/moti
 import { WordReveal } from "@/components/motion/effects";
 import { JourneySteps } from "@/components/motion/journey-steps";
 import { CurtainReveal, SecurityPattern } from "@/components/motion/premium";
+import { FestiveSlot } from "@/components/festive/festival-provider";
 import { cn } from "@/lib/utils";
 
 const cardLift = "transition-[transform,box-shadow] duration-200 motion-safe:hover:-translate-y-1 hover:shadow-card";
@@ -88,6 +89,9 @@ async function Hero() {
       {/* Passport-style security print over the dark side only, fading out before the photo */}
       <SecurityPattern className="text-gold-light/[.09] [mask-image:linear-gradient(180deg,transparent_25%,#000_70%)] md:[mask-image:linear-gradient(90deg,#000_0%,#000_35%,transparent_70%)]" />
       <FlightPath className="pointer-events-none absolute top-6 left-0 h-auto w-full opacity-95 md:top-[12%] md:right-[4%] md:left-auto md:w-[44%] md:max-w-[620px]" />
+      {/* Festival stars and the clickable surprise (Admin → Festival themes) */}
+      <FestiveSlot slot="stars" />
+      <FestiveSlot slot="surprise" />
 
       <div className="container-page relative pt-7 pb-20 md:pt-24 md:pb-[120px]">
         <Stagger immediate delay={0.15} stagger={0.12} className="flex max-w-[660px] flex-col gap-4 md:gap-6">

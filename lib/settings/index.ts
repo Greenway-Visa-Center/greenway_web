@@ -33,7 +33,8 @@ export async function loadSettingsFresh(): Promise<SiteSettings> {
   return out as SiteSettings;
 }
 
-const readSettings = unstable_cache(loadSettingsFresh, ["site-settings-v1"], {
+// Bump the version when a settings group is added, so a copy cached before it existed isn't used
+const readSettings = unstable_cache(loadSettingsFresh, ["site-settings-v2"], {
   tags: [CACHE_TAGS.settings],
   revalidate: 60 * 60 * 24,
 });
