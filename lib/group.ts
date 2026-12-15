@@ -5,6 +5,8 @@ import uniqueLogo from "@/public/images/companies/Unique International Collage.j
 import technicalLogo from "@/public/images/companies/Greenway Technical Collage.jpg";
 import visaLogo from "@/public/images/companies/Greenway Visa Center.jpg";
 import grandHomePhoto from "@/public/images/companies/Grand Home.jpg";
+import languageLogo from "@/public/images/companies/languageCenter.jpg";
+import manasaLogo from "@/public/images/companies/Manasa.jpg";
 
 /*
  * Greenway Group page (/group). Content from the companies' own websites and pages, checked on 25 Nov 2026:
@@ -117,7 +119,8 @@ export const groupCompanies: GroupCompany[] = [
     slug: "language-school",
     name: "Greenway Language Training School",
     kind: "Language & English test classes",
-    // TODO(owner): logo → public/images/companies/, then import it above and add `logo` here
+    logo: languageLogo,
+    logoFit: "contain",
     summary:
       "Language classes for people preparing to work or study abroad, from Japanese for jobs in Japan to the English tests universities and visas ask for.",
     highlights: ["Japanese: JLPT N5 and N4", "Arabic and Hebrew", "IELTS and PTE preparation"],
@@ -154,7 +157,8 @@ export const groupCompanies: GroupCompany[] = [
     slug: "manasa",
     name: "Manasa Magazine",
     kind: "Magazine",
-    // TODO(owner): logo → public/images/companies/, then import it above and add `logo` here.
+    logo: manasaLogo,
+    logoFit: "contain",
     // A one-line description of the magazine (what it covers, since when) would replace the summary below.
     summary: "Manasa Sangarawa, the magazine of Greenway Group.",
     highlights: [],
